@@ -1,4 +1,9 @@
+"use client"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useEffect, useState } from "react"
+import { Github } from "lucide-react"
 import { Logo } from "./logo"
 
 const navLinks = [
@@ -7,24 +12,58 @@ const navLinks = [
 ]
 
 export function Navbar() {
+  const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
   return (
-    <header className="border-b border-[var(--color-border)] bg-[var(--color-background-deep)]/80 backdrop-blur-sm sticky top-0 z-50">
-      <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="group">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
+      <nav
+        className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border px-3 py-2 pl-4 transition-all duration-500 ${
+          scrolled
+            ? "border-[var(--color-border-strong)] bg-[#070d0d]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            : "border-transparent bg-transparent"
+        }`}
+      >
+        <Link href="/" className="group rounded-full" aria-label="Nextron Labs home">
           <Logo />
         </Link>
 
-        <ul className="flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors duration-200 text-sm font-medium"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="flex items-center gap-1">
+          {navLinks.map((link) => {
+            const active = pathname === link.href || pathname.startsWith(`${link.href}/`)
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`relative rounded-full px-3 py-2 text-sm sm:px-4 transition-colors duration-300 ${
+                    active
+                      ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
+                      : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            )
+          })}
+          <li className="ml-1">
+            <a
+              href="https://github.com/Nextron-Labs"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Nextron Labs on GitHub"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-all duration-300 hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] hover:shadow-[0_0_20px_var(--color-accent-glow)]"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          </li>
         </ul>
       </nav>
     </header>

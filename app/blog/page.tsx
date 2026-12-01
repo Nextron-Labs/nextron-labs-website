@@ -11,9 +11,9 @@ export default async function BlogPage() {
   const posts = await getBlogPosts()
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-3xl mx-auto px-6 pt-32 pb-12">
       <header className="mb-10">
-        <h1 className="text-2xl font-semibold text-[var(--color-text-primary)]">Blog</h1>
+        <h1 className="font-serif text-5xl tracking-tight text-[var(--color-text-primary)]">Blog</h1>
         <p className="mt-2 text-[var(--color-text-secondary)]">Research, updates, and insights from the lab.</p>
       </header>
 
@@ -28,6 +28,7 @@ export default async function BlogPage() {
                       src={post.titleImage}
                       alt={post.title}
                       fill
+                      sizes="(min-width: 768px) 720px, 100vw"
                       className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-panel)] to-transparent opacity-40" />

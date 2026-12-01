@@ -42,6 +42,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             src={post.titleImage}
             alt={post.title}
             fill
+            sizes="100vw"
             className="object-cover"
             priority
           />
@@ -85,7 +86,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
       ) : (
-        <div className="max-w-3xl mx-auto px-6 pt-12">
+        <div className="max-w-3xl mx-auto px-6 pt-32">
           {/* Back link */}
           <Link
             href="/blog"

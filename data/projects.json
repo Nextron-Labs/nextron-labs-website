@@ -1,57 +1,69 @@
 [
   {
-    "id": "loki-rs",
-    "name": "Loki-RS",
-    "description": "High-performance, multi-threaded YARA & IOC scanner",
+    "id": "aptsimulator",
+    "name": "APTSimulator",
+    "description": "A toolset to make a system look as if it was the victim of an APT attack",
     "tags": [
-      "scanner",
-      "yara",
-      "ioc",
-      "rust"
+      "apt"
     ],
     "status": "active",
-    "github": "https://github.com/Neo23x0/Loki-RS",
-    "docs": "https://github.com/Neo23x0/Loki-RS/blob/master/README.md",
-    "screenshot": "https://github.com/Neo23x0/Loki-RS/raw/master/images/loki-tui-1.png"
+    "github": "https://github.com/Nextron-Labs/APTSimulator",
+    "org": "Nextron-Labs",
+    "stars": 2795,
+    "updatedAt": "2025-09-23T10:20:43Z",
+    "language": "Batchfile",
+    "license": "MIT",
+    "docs": "https://www.nextron-systems.com",
+    "about": "Important: Don't just ZIP download or clone the repo if you don't plan to develop some test. Use the package in the [release](https://github.com/Neo23x0/APTSimulator/releases) which contains a packaged version with encrypted archives that don't contain cleartext samples and tools.\n\nAPT Simulator is a Windows Batch script that uses a set of tools and output files to make a system look as if it was compromised. In contrast to other adversary simulation tools, APT Simulator is designed to make the application as simple as possible. You don't need to run a web server, database or any agents on set of virtual machines. Just download the prepared archive, extract and run the contained Batch file as Administrator. Running APT Simulator takes less than a minute of your time.",
+    "screenshot": "/images/projects/aptsimulator.png"
   },
   {
-    "id": "thor-lens",
-    "name": "THOR Lens",
-    "description": "THOR Lens is a CLI tool for analyzing THOR v11 Audit Trail JSONL logs, turning large, verbose scan outputs into usable forensic timelines and analyst-friendly views.",
+    "id": "ransomware-simulator",
+    "name": "ransomware-simulator",
+    "description": "Ransomware simulator written in Golang",
     "tags": [
-      "thor",
-      "tool",
-      "ai",
-      "analysis"
+      "go"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/thor-lens",
-    "docs": "https://github.com/NextronSystems/thor-lens/blob/master/README.md",
-    "screenshot": "/images/projects/thor-lens-front-page.png"
+    "github": "https://github.com/Nextron-Labs/ransomware-simulator",
+    "org": "Nextron-Labs",
+    "stars": 491,
+    "updatedAt": "2022-06-30T12:45:56Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "____         _       __    ___              __\n     / __ \\ __ __ (_)____ / /__ / _ ) __ __ ____ / /__\n    / /_/ // // // // __//  '_// _  |/ // // __//  '_/\n    \\___\\_\\\\_,_//_/ \\__//_/\\_\\/____/ \\_,_/ \\__//_/\\_\\\n\nNextron Systems GmbH\n\nThe goal of this repository is to provide a simple, harmless way to check your AV's protection on ransomware.\n\nThis tool simulates typical ransomware behaviour, such as:\n\n- Staging from a Word document macro\n- Deleting Volume Shadow Copies\n- Encrypting documents (embedded and dropped by the simulator into a new folder)\n- Dropping a ransomware note to the user's desktop\n\nThe ransomware simulator takes no action that actually encrypts pre-existing files on the device, or deletes Volume Shadow Copies. However, any AV products looking for such behaviour should still hopefully trigger.",
+    "screenshot": "/images/projects/ransomware-simulator.png"
   },
   {
-    "id": "yargen-go",
-    "name": "yarGen Go",
-    "description": "A YARA rule generator",
+    "id": "ta-aurora",
+    "name": "TA-aurora",
+    "description": "Splunk Technology-AddOn for Aurora Sigma-Based EDR Agent. It helps parse and configure the necessary inputs to neatly consume Aurora EDR Agent Alerts into Splunk.",
     "tags": [
-      "yara",
-      "tool"
+      "security"
     ],
-    "status": "active",
-    "github": "https://github.com/Neo23x0/yarGen-Go",
-    "docs": "https://github.com/Neo23x0/yarGen-Go/blob/master/README.md",
-    "screenshot": "https://github.com/Neo23x0/yarGen-Go/raw/main/images/yargen-2.png"
+    "status": "archived",
+    "github": "https://github.com/NextronSystems/TA-aurora",
+    "org": "NextronSystems",
+    "stars": 13,
+    "updatedAt": "2022-09-27T16:58:02Z",
+    "license": "Apache-2.0",
+    "screenshot": "/images/projects/ta-aurora.png"
   },
   {
-    "id": "thunderstorm-collector",
-    "name": "thunderstorm-collector",
-    "description": "THOR Thunderstorm Collectors",
+    "id": "thor2wazuh",
+    "name": "thor2wazuh",
+    "description": "Integrating THOR JSON log data into Wazuh",
     "tags": [
       "security"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/thunderstorm-collector",
-    "screenshot": "/images/projects/thunderstorm-collector.png"
+    "github": "https://github.com/Nextron-Labs/thor2wazuh",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-11-29T21:05:07Z",
+    "language": "Python",
+    "license": "MIT",
+    "about": "Two integrations that bring THOR findings into Wazuh. Each folder holds one integration with its own guide."
   },
   {
     "id": "openrelik-worker-thor-lite",
@@ -61,30 +73,14 @@
       "security"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/openrelik-worker-thor-lite",
+    "github": "https://github.com/Nextron-Labs/openrelik-worker-thor-lite",
+    "org": "Nextron-Labs",
+    "stars": 10,
+    "updatedAt": "2026-05-19T21:58:32Z",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "about": "This worker uses [THOR Lite](https://www.nextron-systems.com/thor-lite/) from [Nextron Systems](https://nextron-systems.com/) to scan files and directories for malicious content.",
     "screenshot": "/images/projects/openrelik-worker-thor-lite.png"
-  },
-  {
-    "id": "thor2timesketch",
-    "name": "thor2timesketch",
-    "description": "thor2ts - A utility to convert THOR logs to Timesketch's required format.",
-    "tags": [
-      "security"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/thor2timesketch",
-    "screenshot": "/images/projects/thor2timesketch.svg"
-  },
-  {
-    "id": "veeam-integration",
-    "name": "veeam-integration",
-    "description": "Integration of THOR into Veeam Backup & Replication",
-    "tags": [
-      "integration"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/veeam-integration",
-    "screenshot": "/images/projects/veeam-integration.png"
   },
   {
     "id": "velociraptor-artifacts-thor",
@@ -94,104 +90,71 @@
       "apt"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/velociraptor-artifacts-thor"
+    "github": "https://github.com/Nextron-Labs/velociraptor-artifacts-thor",
+    "org": "Nextron-Labs",
+    "stars": 19,
+    "updatedAt": "2026-11-06T12:04:13Z",
+    "license": "MIT",
+    "about": "In this repository you can find Velociraptor artifacts related to the THOR forensic scanner.\nRead more in this blog post: https://www.nextron-systems.com/?p=17961"
   },
   {
-    "id": "postfix2thunderstorm",
-    "name": "postfix2thunderstorm",
-    "description": "Postfix 2 Thor Thunderstorm",
+    "id": "loki-rs",
+    "name": "Loki-RS",
+    "description": "🐍 High-performance, multi-threaded YARA & IOC scanner",
     "tags": [
-      "security"
+      "dfir",
+      "incident-response",
+      "iocs",
+      "scanner",
+      "yara"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/postfix2thunderstorm",
-    "screenshot": "/images/projects/postfix2thunderstorm.png"
+    "github": "https://github.com/Neo23x0/Loki-RS",
+    "org": "Neo23x0",
+    "stars": 377,
+    "updatedAt": "2026-09-27T08:35:41Z",
+    "language": "Rust",
+    "license": "GPL-3.0",
+    "about": "A rewrite of [Loki](https://github.com/Neo23x0/Loki) in Rust. High-performance, multi-threaded YARA & IOC scanner in a single binary.\n\n**Status**: Beta. Works, but still under active development.",
+    "screenshot": "/images/projects/loki-rs.png"
   },
   {
-    "id": "sysmon-config",
-    "name": "sysmon-config",
-    "description": "Sysmon configuration file template with default high-quality event tracing",
+    "id": "aurora-linux",
+    "name": "aurora-linux",
+    "description": "Aurora Agent for Linux",
     "tags": [
-      "security"
+      "linux"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/sysmon-config"
+    "github": "https://github.com/Nextron-Labs/aurora-linux",
+    "org": "Nextron-Labs",
+    "stars": 10,
+    "updatedAt": "2026-12-01T15:09:59Z",
+    "language": "Go",
+    "license": "GPL-3.0",
+    "about": "Real-time Sigma and IOC detection for Linux, built on eBPF.\n\nAurora Linux watches processes, files, network connections and the kernel through eBPF. It matches every event against the [SigmaHQ](https://github.com/SigmaHQ/sigma) Linux rules and IOC lists, and writes alerts as text or JSON. One binary, no kernel module, no auditd.\n\nAuthors: Florian Roth, Pierre-Henri Pezier. Sponsored by Nextron Systems.",
+    "screenshot": "/images/projects/aurora-linux.png"
   },
   {
-    "id": "thunderstormapi",
-    "name": "thunderstormAPI",
-    "description": "Python module to interact with THOR Thunderstorm service",
+    "id": "surface-watch",
+    "name": "surface-watch",
+    "description": "surface-watch monitors the authorized external attack surface of an organization over time",
     "tags": [
-      "python",
-      "api"
+      "attack",
+      "monitoring",
+      "network",
+      "scanning",
+      "security-tools"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/thunderstormAPI"
-  },
-  {
-    "id": "valhallaapi",
-    "name": "valhallaAPI",
-    "description": "Valhalla API Client",
-    "tags": [
-      "api",
-      "client"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/valhallaAPI"
-  },
-  {
-    "id": "aptsimulator",
-    "name": "APTSimulator",
-    "description": "A toolset to make a system look as if it was the victim of an APT attack",
-    "tags": [
-      "apt"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/APTSimulator",
-    "docs": "https://www.nextron-systems.com",
-    "screenshot": "/images/projects/aptsimulator.png"
-  },
-  {
-    "id": "asgard-playbooks",
-    "name": "asgard-playbooks",
-    "description": "asgard-playbooks - Python project",
-    "tags": [
-      "security"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/asgard-playbooks"
-  },
-  {
-    "id": "aurora-helpers",
-    "name": "aurora-helpers",
-    "description": "Helper scripts and configs to be used with Aurora Agent",
-    "tags": [
-      "security"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/aurora-helpers"
-  },
-  {
-    "id": "binaryalert",
-    "name": "binaryalert",
-    "description": "BinaryAlert: Serverless, Real-time & Retroactive Malware Detection.",
-    "tags": [
-      "detection",
-      "malware"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/binaryalert",
-    "docs": "https://binaryalert.io"
-  },
-  {
-    "id": "cortex-analyzers",
-    "name": "Cortex-Analyzers",
-    "description": "Cortex Analyzers for Nextron Products",
-    "tags": [
-      "security"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/Cortex-Analyzers"
+    "github": "https://github.com/Nextron-Labs/surface-watch",
+    "org": "Nextron-Labs",
+    "stars": 58,
+    "updatedAt": "2026-05-11T08:42:32Z",
+    "language": "Python",
+    "license": "GPL-3.0",
+    "about": "`surface-watch` monitors the authorized external attack surface of an organization over time.\n\nIt builds scan scope from known FQDNs and IPs plus automatic discovery for configured root domains, resolves candidate hosts, scans externally reachable ports with `nmap`, stores historical results in SQLite, detects meaningful changes between scans, and sends grouped webhook notifications to Slack, Microsoft Teams, or Discord.",
+    "screenshot": "/images/projects/surface-watch.png"
   },
   {
     "id": "evtx-baseline",
@@ -202,7 +165,455 @@
     ],
     "status": "active",
     "github": "https://github.com/NextronSystems/evtx-baseline",
-    "screenshot": "/images/projects/evtx-baseline.png"
+    "org": "NextronSystems",
+    "stars": 94,
+    "updatedAt": "2026-09-14T13:29:35Z",
+    "language": "PowerShell",
+    "license": "Apache-2.0",
+    "about": "A repository hosting example goodware evtx logs containing sample software installation and basic user interaction"
+  },
+  {
+    "id": "thor-plugin-jvm-crash-cluster",
+    "name": "thor-plugin-jvm-crash-cluster",
+    "description": "THOR 11 plugin that flags bursts of JVM crash logs (hs_err_pid*.log), e.g. from retried memory corruption exploits such as CVE-2026-114938",
+    "tags": [
+      "dfir",
+      "incident-response",
+      "java",
+      "thor",
+      "thor-plugin"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/thor-plugin-jvm-crash-cluster",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-11-18T10:17:47Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "A [THOR](https://www.nextron-systems.com/thor/) 11 plugin that flags bursts of HotSpot JVM fatal error logs\n(`hs_err_pid*.log`) in the same directory. Filename IOCs and YARA rules can't express this, because the detection\ndepends on the other files in that directory and their timestamps.\n\nA single JVM crash is usually a bug or a hardware problem. Several crashes of the same service in a short time span\nare a typical side effect of memory corruption exploits that fail and get retried until the heap layout fits, for\nexample [CVE-2026-114938 \"Java4Shell\"](https://calif.io/java4shell), a heap overflow in OpenJDK's AVX-512 Base64\ndecoder."
+  },
+  {
+    "id": "go-evalostic",
+    "name": "go-evalostic",
+    "description": "Evaluating logical string conditions in Golang",
+    "tags": [
+      "boolean",
+      "condition",
+      "contains",
+      "decision",
+      "evaluate"
+    ],
+    "status": "archived",
+    "github": "https://github.com/NextronSystems/go-evalostic",
+    "org": "NextronSystems",
+    "stars": 3,
+    "updatedAt": "2026-11-16T15:56:10Z",
+    "language": "Go"
+  },
+  {
+    "id": "thunderstorm-collector",
+    "name": "thunderstorm-collector",
+    "description": "THOR Thunderstorm Collectors",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thunderstorm-collector",
+    "org": "NextronSystems",
+    "stars": 31,
+    "updatedAt": "2026-11-19T15:48:42Z",
+    "language": "Python",
+    "about": "Thunderstorm collectors send selected files from endpoints to the\n[THOR Thunderstorm](https://www.nextron-systems.com/thor-thunderstorm/) service,\nwhich analyzes them. Each run walks the configured directories, selects files by\nsize, age and type, uploads the matches and exits.\n\n- **No agent:** a portable binary or a standalone script; nothing to install.\n  Start it remotely, for example with Ansible, or schedule it with cron or\n  Windows Task Scheduler.\n- **Light on the source:** metadata filters skip unsuitable files without\n  reading them. An age filter lets frequent runs send only new or changed files.\n- **Heavy work on the server:** Thunderstorm does the analysis.\n\nThis repository contains the Go collector, standalone script collectors, a\nprototype SFTP collector for systems on which nothing can run, and assessment\nprofiles.",
+    "screenshot": "/images/projects/thunderstorm-collector.png"
+  },
+  {
+    "id": "valhallaapi",
+    "name": "valhallaAPI",
+    "description": "Valhalla API Client",
+    "tags": [
+      "api",
+      "client"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/valhallaAPI",
+    "org": "NextronSystems",
+    "stars": 78,
+    "updatedAt": "2026-08-24T11:30:13Z",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "about": "This module allows you to interact with the Valhalla API, retrieve YARA and Sigma rules in different formats, filter them and write them to disk. You can find more information about Valhalla on [our website](https://www.nextron-systems.com/yara-rule-feed/). The web interface, which doesn't have the filtering features of the Python module and the client, can be accessed [here](https://valhalla.nextron-systems.com/).\n\nIt contains a Python module `valhallaAPI` and a Python command line API client `valhalla-cli`."
+  },
+  {
+    "id": "jsonlog",
+    "name": "jsonlog",
+    "description": "Definitions of structures used in THOR JSON logs",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/jsonlog",
+    "org": "NextronSystems",
+    "stars": 2,
+    "updatedAt": "2026-11-20T11:48:57Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "This library defines the structures in the output of the THOR APT Forensic Scanner. Use it to:\n\n- generate schemas for THOR JSON logs and the THOR audit trail\n- parse these formats into Go structures\n- convert JSON logs into text logs"
+  },
+  {
+    "id": "iocs",
+    "name": "iocs",
+    "description": "Indicators of compromise from to analysis and research by Nextron Threat Research team",
+    "tags": [
+      "ioc",
+      "threat-hunting"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/iocs",
+    "org": "NextronSystems",
+    "stars": 26,
+    "updatedAt": "2026-11-26T11:42:07Z",
+    "language": "Python",
+    "docs": "https://www.nextron-systems.com/blog/",
+    "about": "The following repository contains indicators of compromise related to analysis and research by Nextron Threat Research team\n\n- [Peach-Sandstorm - False Font Malware](https://github.com/NextronSystems/iocs/blob/master/reports/peach_sandstorm_false_font/readme.md)\n- [DarkPink- KamiKakaBot Malware](https://github.com/NextronSystems/iocs/blob/master/reports/dark_pink_kamikakabot/readme.md)\n- [In-Depth Analysis of Lynx Ransomware](https://github.com/NextronSystems/iocs/blob/master/reports/lynx_ransomware/readme.md)\n- [Katz Stealer Threat Analysis](https://github.com/NextronSystems/iocs/blob/master/reports/katz_stealer/readme.md)\n- [Plague Linux PAM Backdoor Threat Analysis](https://github.com/NextronSystems/iocs/blob/master/reports/plague_backdoor/readme.md)\n- [APT36 Sindoor dropper](https://github.com/NextronSystems/iocs/blob/master/reports/sindoor_dropper/readme.md)\n- [WHQL-signed Windows kernel drivers](https://github.com/NextronSystems/iocs/blob/master/reports/whql-signed/readme.md)\n- [Bootkits](https://github.com/NextronSystems/iocs/blob/master/reports/bootkits/readme.md)\n- [SSH Hijack](https://github.com/NextronSystems/iocs/blob/master/reports/sshhijack/readme.md)\n- [clamp4js npm dropper (clampony / safeclamp3 campaign)](https://github.com/NextronSystems/iocs/blob/master/reports/clamp4js/README.md)"
+  },
+  {
+    "id": "nextron-helper-scripts",
+    "name": "nextron-helper-scripts",
+    "description": "Public tools, scripts or code snippets that can help when working with our products",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/nextron-helper-scripts",
+    "org": "NextronSystems",
+    "stars": 48,
+    "updatedAt": "2026-11-11T23:28:31Z",
+    "language": "PowerShell",
+    "about": "Public tools, scripts or code snippets that can help when working with our products"
+  },
+  {
+    "id": "guides",
+    "name": "guides",
+    "description": "guides - Python project",
+    "tags": [
+      "documentation"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/guides",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2026-11-25T19:40:11Z",
+    "language": "Python",
+    "about": "This repository holds guides provided by [Nextron Systems](https://www.nextron-systems.com) that explain how to use and integrate Nextron products."
+  },
+  {
+    "id": "thunderstorm-openapi",
+    "name": "thunderstorm-openapi",
+    "description": "thunderstorm-openapi - Open source project",
+    "tags": [
+      "api"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thunderstorm-openapi",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2026-11-10T11:16:27Z",
+    "about": "THOR Thunderstorm OpenAPI provides a comprehensive interface for integrating with THOR Thunderstorm instances. This repository contains the OpenAPI specification.\n\nInspect the documentation: [Thunderstorm OpenAPI Documentation](https://nextronsystems.github.io/thunderstorm-openapi/)"
+  },
+  {
+    "id": "nextron-relic",
+    "name": "nextron-relic",
+    "description": "Cross-platform forensic artifact collection for Windows, Linux, and macOS, driven by declarative YAML profiles. Designed for standalone use and integration with Nextron Management Center.",
+    "tags": [
+      "windows",
+      "linux",
+      "integration"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/nextron-relic",
+    "org": "Nextron-Labs",
+    "stars": 2,
+    "updatedAt": "2026-11-08T09:36:43Z",
+    "language": "Go",
+    "license": "GPL-3.0",
+    "about": "Relic is a cross-platform collector for forensic artifacts on Windows, Linux\nand macOS, controlled by declarative YAML profiles. It is designed for\nstandalone use and for integration with the Nextron Management Center.\n\n- **One static binary per OS and architecture.** No installation and no\n  runtime dependencies.\n- **Built-in artifact catalog and profiles:** `minimal`, `standard` (default)\n  and `full`. Custom artifacts use the same YAML format.\n- **Locked files on Windows.** Regular reads fall back to raw NTFS\n  parsing; NTFS metadata files (`$MFT`, `$LogFile`, `$UsnJrnl:$J`) are read\n  directly.\n- **ZIP archive with full provenance.** The manifest records hashes,\n  timestamps, access method and a status with reason for every matched\n  file, including skipped and unreadable ones.\n- **Stable interface for automation:** JSON result, status file, exit codes\n  0–4, JSON Schema for the configuration.\n- **Bounded resource use.** Limits for file size, total size, file count,\n  run time, free disk space, memory and read rate; low CPU/I/O priority;\n  clean cancellation.",
+    "screenshot": "/images/projects/nextron-relic.png"
+  },
+  {
+    "id": "thor-ai-benchmarks",
+    "name": "thor-ai-benchmarks",
+    "description": "LLM benchmark results for THOR forensic finding triage quality",
+    "tags": [
+      "ai",
+      "benchmarking",
+      "cybersecurity",
+      "llm"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/thor-ai-benchmarks",
+    "org": "Nextron-Labs",
+    "stars": 28,
+    "updatedAt": "2026-10-23T07:39:56Z",
+    "language": "Python",
+    "docs": "https://nextron-labs.github.io/thor-ai-benchmarks/",
+    "about": "This benchmark evaluates LLMs on THOR finding triage. It focuses on security event and forensic finding assessment, not generic reasoning, coding, or vulnerability research.\n\nThe current public result set covers **90 complete models**, **10 THOR reports**, and **189 expert-classified findings**. Models are compared against human expert ground truth and are evaluated on both classification quality and operational usefulness.\n\nInteractive companion: [THOR Finding Triage Benchmark](https://nextron-labs.github.io/thor-ai-benchmarks/) for hoverable scatter plots, tier filters, leader tables, and the chart gallery. Use it whenever the static charts below get too dense to read.",
+    "screenshot": "/images/projects/thor-ai-benchmarks.png"
+  },
+  {
+    "id": "yargen-go",
+    "name": "yarGen-Go",
+    "description": "A YARA rule generator",
+    "tags": [
+      "yara",
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/Neo23x0/yarGen-Go",
+    "org": "Neo23x0",
+    "stars": 94,
+    "updatedAt": "2026-02-08T13:20:26Z",
+    "language": "Go",
+    "license": "GPL-3.0",
+    "about": "A Go rewrite of [yarGen](https://github.com/Neo23x0/yarGen) (Python) by **Florian Roth** - an automatic YARA rule generator.",
+    "screenshot": "/images/projects/yargen-go.png"
+  },
+  {
+    "id": "gen-grpc-go",
+    "name": "gen-grpc-go",
+    "description": "Generate GRPC stubs from Golang interfaces",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/gen-grpc-go",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2026-11-23T15:49:10Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "gen-grpc-go is a library to generate GRPC protocol files and stubs from Golang interfaces.\n\nThis allows users to define Golang interfaces as the common API between multiple processes. This library\ngenerates a client implementation and a server wrapper around the interface."
+  },
+  {
+    "id": "go-handle",
+    "name": "go-handle",
+    "description": "Iterate over Windows Handles",
+    "tags": [
+      "windows",
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/go-handle",
+    "org": "NextronSystems",
+    "stars": 16,
+    "updatedAt": "2025-11-18T14:56:49Z",
+    "language": "Go",
+    "license": "MIT"
+  },
+  {
+    "id": "go-misp",
+    "name": "go-misp",
+    "description": "Golang implementation of MISP API client",
+    "tags": [
+      "go",
+      "api",
+      "client"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/go-misp",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2025-04-07T06:50:13Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "Query events and attributes from MISP with this Golang implementation."
+  },
+  {
+    "id": "go-parseflags",
+    "name": "go-parseflags",
+    "description": "Library to parse a Golang configuration based on tags",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/go-parseflags",
+    "org": "NextronSystems",
+    "stars": 1,
+    "updatedAt": "2026-09-25T11:41:08Z",
+    "language": "Go",
+    "license": "BSD-3-Clause",
+    "about": "go-parseflags is a Golang library that aims to simplify parsing simple flags. \nInstead of defining the flags in method calls like `StringSliceVarP`,  define them inline using\ntags:\n\n```go\ntype Flags struct {\n\tMyFlag int64            `flag:\"my-flag\" description:\"my custom flag\"`\n\tMyMultipleFlag []string `flag:\"other-flag\" description:\"my flag that can be specified multiple times\"`\n\t// Add more flags for your program\n}\n\nvar flags = Flags{\n\tMyFlag: 2, // default value\n}\n\nfunc init() {\n\tvar flagset = parseflags.CreateFlagset(&flags)\n\tflagset.Parse(os.Args)\n}\n```"
+  },
+  {
+    "id": "go-ionice",
+    "name": "go-ionice",
+    "description": "OS independent ionice for Golang",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/go-ionice",
+    "org": "NextronSystems",
+    "stars": 2,
+    "updatedAt": "2026-09-25T11:40:38Z",
+    "language": "Go",
+    "license": "MIT"
+  },
+  {
+    "id": "go-cab",
+    "name": "go-cab",
+    "description": "Golang Cabinet File Parser",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/go-cab",
+    "org": "NextronSystems",
+    "stars": 5,
+    "updatedAt": "2026-09-25T11:39:43Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "This package provides a simple parser for Microsoft Cabinet (.cab) files,\nwritten in Golang."
+  },
+  {
+    "id": "lzx",
+    "name": "lzx",
+    "description": "LZX decompression for Golang",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/lzx",
+    "org": "NextronSystems",
+    "stars": 2,
+    "updatedAt": "2026-09-25T11:36:46Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "This package provides [LZX](https://learn.microsoft.com/en-us/previous-versions//bb267310(v=vs.85)#microsoft-lzx-data-compression-format) decompression for Golang.\nLZX is used by Microsoft in different file formats, e.g. Cabinet files or CHM files."
+  },
+  {
+    "id": "go-inject",
+    "name": "go-inject",
+    "description": "Golang library which utilizes reflection to automatically fill in complex structs from given parameters.",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/go-inject",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2023-05-26T14:19:29Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "go-inject is a Golang library to allow simple creation of structs with complex dependency trees.\nFor example, imagine something like this:\n\n```go\ntype Configuration struct {\n    // contains some configuration values used in multiple program parts\n}\n\ntype LowLevelComponent struct {\n    Config *Configuration\n}\n\ntype MidLevelComponent struct {\n    Config *Configuration\n    LowLevel *LowLevelComponent\n    // Dependencies to other low level components\n}\n\ntype HighLevelComponent struct {\n    Config *Configuration\n    MidLevelComponent *MidLevelComponent\n    // Dependencies to other components\n}\n```\n\nWhen this kind of dependency tree grows, it typically becomes hard to maintain since the structs must \nbe initialized in the correct order, possibly they have custom initialization logic in each\nstruct that must be called, ...\n\ngo-inject aims to simply this kind of initialization:\n\n```go\nfunc createHighLevel() *HighLevelConfigUser {\n    injector := &Injector{\n        InjectableValues:[]interface{}{configuration}\n    }\n    var highLevel = &HighLevelConfigUser{}\n    injector.Initialize(highLevel)\n    return highLevel\n}\n```\n\nIn the background, go-inject walks through the structs, creates them, sets \nthe injectable values, where applicable, and calls initializers."
+  },
+  {
+    "id": "management-center-playbooks",
+    "name": "management-center-playbooks",
+    "description": "management-center-playbooks - Python project",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/management-center-playbooks",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2026-08-20T06:03:03Z",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "about": "- [Sysmon Maintenance](https://github.com/NextronSystems/management-center-playbooks/blob/master/sysmon-maintenance): Playbooks for installing and uninstalling Sysmon and for updating its configuration\n- [log4j-analysis](https://github.com/NextronSystems/management-center-playbooks/blob/master/log4j-analysis): Playbooks that look for traces of log4j usage on a system (Windows, Linux)\n- [log4shell-detector](https://github.com/NextronSystems/management-center-playbooks/blob/master/log4shell-detector): Playbooks that run log4shell-detector to find exploitation attempts in log files (Linux)"
+  },
+  {
+    "id": "thor-microsoft-defender-guide",
+    "name": "thor-microsoft-defender-guide",
+    "description": "THOR Integration Guide for Microsoft Defender ATP",
+    "tags": [
+      "documentation",
+      "integration"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thor-microsoft-defender-guide",
+    "org": "NextronSystems",
+    "stars": 1,
+    "updatedAt": "2026-08-18T13:33:42Z",
+    "language": "Python"
+  },
+  {
+    "id": "yaml-ioc-specification",
+    "name": "yaml-ioc-specification",
+    "description": "Specification for IOCs in YAML format. It is used in Nextron products such as THOR.",
+    "tags": [
+      "ioc"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/yaml-ioc-specification",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2026-11-23T11:43:45Z",
+    "license": "Apache-2.0",
+    "about": "This repository contains the official specification for the IOC (Indicator of Compromise) YAML format used in Nextron products such as THOR."
+  },
+  {
+    "id": "thor-skill",
+    "name": "thor-skill",
+    "description": "THOR Skills for LLMs",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/thor-skill",
+    "org": "Nextron-Labs",
+    "stars": 12,
+    "updatedAt": "2026-11-18T09:38:02Z",
+    "language": "Python",
+    "about": "Agent skills for [THOR](https://www.nextron-systems.com/thor/), the compromise assessment scanner by Nextron Systems.\nThey help an AI agent build correct THOR command lines, triage findings, troubleshoot scans, maintain installations\nwith `thor-util`, write custom signatures and plugins, roll THOR out to many systems, and work with THOR Lens.\n\n- Covers **THOR 10** (10.7.x) and **THOR 11**. Where flags or behaviour differ, both are given.\n- Covers **full THOR** and **THOR Lite** (including THOR Cloud Lite).\n- Follows the open [Agent Skills](https://agentskills.io) format, so the skills work in Claude Code, Hermes Agent and\n  other agents that read `SKILL.md` folders. The repository is also a Claude Code plugin marketplace."
+  },
+  {
+    "id": "thunderstorm-deployment",
+    "name": "thunderstorm-deployment",
+    "description": "Templates for deploying Thunderstorm in container environments",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thunderstorm-deployment",
+    "org": "NextronSystems",
+    "stars": 1,
+    "updatedAt": "2026-06-18T06:51:02Z",
+    "language": "Shell",
+    "about": "[THOR Thunderstorm](https://www.nextron-systems.com/thor-thunderstorm/) is a web service that lets you scan files with our compromise assessment tool THOR through a Web-API. This guide provides a base [container image](https://github.com/NextronSystems/thunderstorm-deployment/pkgs/container/thunderstorm-deployment) and a [Docker Compose template](https://raw.githubusercontent.com/NextronSystems/thunderstorm-deployment/master/docker-compose.yml) so you can run Thunderstorm as a container with just providing your contract token.",
+    "screenshot": "/images/projects/thunderstorm-deployment.png"
+  },
+  {
+    "id": "veeam-integration",
+    "name": "veeam-integration",
+    "description": "Integration of THOR into Veeam Backup & Replication",
+    "tags": [
+      "integration"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/veeam-integration",
+    "org": "NextronSystems",
+    "stars": 5,
+    "updatedAt": "2025-09-26T09:27:39Z",
+    "about": "This guide explains how to integrate the Nextron THOR forensic scanner into Veeam Backup & Replication in order to scan restore points for attacker artefacts and anomalies.",
+    "screenshot": "/images/projects/veeam-integration.png"
+  },
+  {
+    "id": "sigma-rule-report",
+    "name": "sigma-rule-report",
+    "description": "sigma-rule-report - Python project",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/sigma-rule-report",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-05-18T14:28:40Z",
+    "language": "Python",
+    "license": "GPL-3.0",
+    "about": "Generate a static HTML overview for a folder of Sigma rules without exposing\nrule detection logic. The report focuses on metadata, logsource coverage,\nlevels, statuses, tags, authors, descriptions, and references.",
+    "screenshot": "/images/projects/sigma-rule-report.jpg"
   },
   {
     "id": "gimphash",
@@ -213,7 +624,44 @@
     ],
     "status": "active",
     "github": "https://github.com/NextronSystems/gimphash",
-    "screenshot": "/images/projects/gimphash.png"
+    "org": "NextronSystems",
+    "stars": 50,
+    "updatedAt": "2022-07-02T08:59:06Z",
+    "language": "C",
+    "license": "MIT",
+    "about": "gimphash is a proposed method to calculate an [imphash](https://www.mandiant.com/resources/tracking-malware-import-hashing) equivalent for [Go](https://go.dev/) binaries. It's name stands for **G**o-**imp**ort-**hash**.\n\nGolang binaries contain their dependencies as part of the executable. These dependencies include both standard library packages and third party dependencies and can be used, analogous to a classical imphash, to identify a Golang project.\n\nThe dependencies can be listed using the [pclntab](https://go.dev/src/debug/gosym/pclntab.go) that is part of each Golang binary (also see this [blog post](https://www.mandiant.com/resources/golang-internals-symbol-recovery) by Mandiant). The pclntab contains a number of interesting elements for reverse engineering; for the gimphash we will use the function names that are contained there."
+  },
+  {
+    "id": "thunderstorm-mock",
+    "name": "thunderstorm-mock",
+    "description": "thunderstorm-mock - Go project",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thunderstorm-mock",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2026-07-17T18:52:05Z",
+    "language": "Go",
+    "about": "The server implements a mock version of the Thunderstorm API that can be used for testing purposes. All requests do nothing but log the request and the response."
+  },
+  {
+    "id": "thor-plugin",
+    "name": "thor-plugin",
+    "description": "Plugin interface for THOR APT Scanner",
+    "tags": [
+      "scanner",
+      "apt"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thor-plugin",
+    "org": "NextronSystems",
+    "stars": 7,
+    "updatedAt": "2026-02-20T11:04:49Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "Starting with THOR 11, THOR supports Plugins. THOR Plugins give a quick option to extend THOR with\nyour own, custom features, e.g.:\n\n* Parse a file format that THOR does not (yet) support\n* Check more complex conditions that cannot be written as custom IOCs or rules\n* Post-processing: Extend THOR output in custom, user-defined ways\n\nIn a nutshell, THOR Plugins are ZIP archives containing Golang code that is executed by THOR during\na scan. Plugins register _hooks_ that are called during the scan and perform custom actions in\nthere.\n\n**Using a Plugin**\n\nPlugins are ZIP files placed in a `plugins/` folder in your THOR directory. Each file is\ninterpreted as a separate plugin.\n\n> Warning: Plugins contain executable code that is run by THOR. For this reason, never run any\n> plugins that do not come from a trusted source."
   },
   {
     "id": "go-elasticsearch",
@@ -227,123 +675,28 @@
       "go-elasticsearch"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/go-elasticsearch"
+    "github": "https://github.com/NextronSystems/go-elasticsearch",
+    "org": "NextronSystems",
+    "stars": 15,
+    "updatedAt": "2018-12-03T09:19:59Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "- Document \n  - Insert document\n  - Update document\n  - Delete document\n  - Get document\n\n- Query\n  - Update documents by query\n  - Delete documents by query\n  - Get documents by query (paging)\n  - Get documents by query (scroll)\n\n- Bulk\n  - Insert documents\n\n- Index\n  - Delete index\n  - Refresh index \n  - Add Template\n  - Delete Template\n\n- Aggregate\n  - Term Aggregate (Get most frequent values of a field) [Terms Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-terms-aggregation.html)\n  - Range Aggregate (Get min- and max-value of a field) [Range Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-range-aggregation.html)\n  - Cardinality Aggregate (Get unique count of a field) [Cardinality Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-cardinality-aggregation.html)\n  - Composite Term Aggregate (Get all values of a field) [Composite Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/master/search-aggregations-bucket-composite-aggregation.html)\n\n- Other\n  - Connection test\n  - Health status [Cluster Health](https://www.elastic.co/guide/en/elasticsearch/reference/current/cluster-health.html)\n  - Optional debug logs"
   },
   {
-    "id": "go-handle",
-    "name": "go-handle",
-    "description": "Iterate over Windows Handles",
-    "tags": [
-      "windows",
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/go-handle"
-  },
-  {
-    "id": "go-ntlm-proxy-auth",
-    "name": "go-ntlm-proxy-auth",
-    "description": "Authorize to an NTLM Proxy for a HTTP(S) connection in Golang ",
-    "tags": [
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/go-ntlm-proxy-auth",
-    "screenshot": "/images/projects/go-ntlm-proxy-auth.svg"
-  },
-  {
-    "id": "go-osversion",
-    "name": "go-osversion",
-    "description": "Detect version of running os",
-    "tags": [
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/go-osversion"
-  },
-  {
-    "id": "go-priority",
-    "name": "go-priority",
-    "description": "Manipulate the priority of the GO program",
-    "tags": [
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/go-priority"
-  },
-  {
-    "id": "go-taskscheduler",
-    "name": "go-taskscheduler",
-    "description": "Connect to Windows Task Scheduler 2.0 with Golang",
-    "tags": [
-      "windows",
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/go-taskscheduler"
-  },
-  {
-    "id": "iocs",
-    "name": "iocs",
-    "description": "Indicators of compromise from to analysis and research by Nextron Threat Research team",
-    "tags": [
-      "ioc",
-      "threat-hunting"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/iocs",
-    "docs": "https://www.nextron-systems.com/blog/"
-  },
-  {
-    "id": "jsonlog",
-    "name": "jsonlog",
-    "description": "Definitions of structures used in THOR JSON logs",
+    "id": "cortex-analyzers",
+    "name": "Cortex-Analyzers",
+    "description": "Cortex Analyzers for Nextron Products",
     "tags": [
       "security"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/jsonlog"
-  },
-  {
-    "id": "nextron-helper-scripts",
-    "name": "nextron-helper-scripts",
-    "description": "Public tools, scripts or code snippets that can help when working with our products",
-    "tags": [
-      "security"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/nextron-helper-scripts"
-  },
-  {
-    "id": "ransomware-simulator",
-    "name": "ransomware-simulator",
-    "description": "Ransomware simulator written in Golang",
-    "tags": [
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/ransomware-simulator",
-    "screenshot": "/images/projects/ransomware-simulator.png"
-  },
-  {
-    "id": "scanning-containers",
-    "name": "scanning-containers",
-    "description": "Guides and scripts for different uses cases regarding scanning containers with THOR",
-    "tags": [
-      "documentation"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/scanning-containers"
-  },
-  {
-    "id": "scanning-sql-databases",
-    "name": "scanning-sql-databases",
-    "description": "Guides and scripts for different uses cases regarding scanning SQL databases with THOR",
-    "tags": [
-      "documentation"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/scanning-sql-databases"
+    "github": "https://github.com/NextronSystems/Cortex-Analyzers",
+    "org": "NextronSystems",
+    "stars": 9,
+    "updatedAt": "2021-02-22T13:04:29Z",
+    "language": "Python",
+    "license": "AGPL-3.0"
   },
   {
     "id": "simplesyslog",
@@ -355,50 +708,203 @@
     ],
     "status": "active",
     "github": "https://github.com/NextronSystems/simplesyslog",
-    "screenshot": "/images/projects/simplesyslog.svg"
+    "org": "NextronSystems",
+    "stars": 23,
+    "updatedAt": "2026-11-30T12:44:43Z",
+    "language": "Go",
+    "license": "Apache-2.0"
   },
   {
-    "id": "ta-aurora",
-    "name": "TA-aurora",
-    "description": "Splunk Technology-AddOn for Aurora Sigma-Based EDR Agent. It helps parse and configure the necessary inputs to neatly consume Aurora EDR Agent Alerts into Splunk.",
+    "id": "go-taskscheduler",
+    "name": "go-taskscheduler",
+    "description": "Connect to Windows Task Scheduler 2.0 with Golang",
     "tags": [
-      "security"
+      "windows",
+      "go"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/TA-aurora",
-    "screenshot": "/images/projects/ta-aurora.png"
+    "github": "https://github.com/NextronSystems/go-taskscheduler",
+    "org": "NextronSystems",
+    "stars": 9,
+    "updatedAt": "2025-03-17T07:37:58Z",
+    "language": "Go",
+    "license": "MIT"
   },
   {
-    "id": "thor-microsoft-defender-guide",
-    "name": "thor-microsoft-defender-guide",
-    "description": "THOR Integration Guide for Microsoft Defender ATP",
+    "id": "scanning-containers",
+    "name": "scanning-containers",
+    "description": "Guides and scripts for different uses cases regarding scanning containers with THOR",
     "tags": [
-      "documentation",
-      "integration"
+      "documentation"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/thor-microsoft-defender-guide"
+    "github": "https://github.com/NextronSystems/scanning-containers",
+    "org": "NextronSystems",
+    "stars": 1,
+    "updatedAt": "2025-10-14T08:54:14Z",
+    "language": "Python",
+    "about": "This repository contains different use cases of scanning container images and running containers with THOR or THOR Thunderstorm.\n\nFor every use case, there is a directory with a guide and a script."
   },
   {
-    "id": "thor-plugin",
-    "name": "thor-plugin",
-    "description": "Plugin interface for THOR APT Scanner",
+    "id": "thunderstormapi",
+    "name": "thunderstormAPI",
+    "description": "Python module to interact with THOR Thunderstorm service",
+    "tags": [
+      "python",
+      "api"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thunderstormAPI",
+    "org": "NextronSystems",
+    "stars": 18,
+    "updatedAt": "2026-11-16T08:36:13Z",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "about": "This module allows you to interact with THOR Thunderstorm API, which is also known as THOR Service.\n\nRunning THOR in service mode (--service) starts a local RESTful API service. This API allows to submit samples and returns results in JSON format. The service runs multi-threaded and is designed for high performance samples processing.\n\nThis repository contains a Python module named `thunderstormAPI` and an example Python command line API client implementation named `thunderstorm-cli`."
+  },
+  {
+    "id": "universalpath",
+    "name": "universalpath",
+    "description": "OS independent Unix and Windows path handling",
+    "tags": [
+      "windows",
+      "unix"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/universalpath",
+    "org": "NextronSystems",
+    "stars": 2,
+    "updatedAt": "2026-01-16T14:50:47Z",
+    "language": "Go",
+    "license": "BSD-3-Clause",
+    "about": "Universal Path Handling\n=======================\n\nThis library provides functions to handle either Windows or Unix style paths,\nregardless of the operating system the code is running on.\n\nThe code for this is copied from the excellent Golang Standard Library's `path/filepath` package (which, unfortunately,\nis restricted via build tags to the native OS path style). We do not claim any ownership of this code. The `patches`\ndirectory contains the modifications made to the original code to make it work here.\n\nThere are two subpackages:\n\n- `windows` handles Windows style paths (e.g. `C:\\Program Files\\app\\file.txt`)\n- `unix` handles Unix style paths (e.g. `/usr/local/bin/app/file.txt`)\n\nThe main package provides a `Style` type that can be set to either `Windows` or `Unix` and uses the appropriate subpackage\nto perform path operations."
+  },
+  {
+    "id": "thor-syntax-highlighting",
+    "name": "thor-syntax-highlighting",
+    "description": "Syntax highlighting for THOR APT Scanner text log files (Sublime Text, VS Code, Vim, Emacs, JetBrains)",
     "tags": [
       "scanner",
       "apt"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/thor-plugin"
+    "github": "https://github.com/Nextron-Labs/thor-syntax-highlighting",
+    "org": "Nextron-Labs",
+    "stars": 1,
+    "updatedAt": "2026-03-30T08:03:06Z",
+    "language": "Emacs Lisp",
+    "license": "MIT",
+    "about": "Syntax highlighting for [THOR APT Scanner](https://www.nextron-systems.com/thor/) text log files across multiple editors.",
+    "screenshot": "/images/projects/thor-syntax-highlighting.png"
   },
   {
-    "id": "yaramod",
-    "name": "yaramod",
-    "description": "Parsing of YARA rules into AST and building new rulesets in C++.",
+    "id": "neuron-loop",
+    "name": "neuron-loop",
+    "description": "Multi-model code review and fix orchestrator — tiered LLM review pipeline with automated triage",
     "tags": [
-      "yara"
+      "security"
     ],
     "status": "active",
-    "github": "https://github.com/NextronSystems/yaramod",
-    "screenshot": "/images/projects/yaramod.svg"
+    "github": "https://github.com/Nextron-Labs/neuron-loop",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-03-11T22:18:13Z",
+    "language": "Python",
+    "about": "A multi-model code review and fix orchestrator. Sends code to competing AI reviewers in parallel, triages findings by cross-model agreement, applies fixes via a coder model, then verifies the diff with an independent model — looping until convergence or max iterations.\n\nZero external dependencies beyond Python 3.6+ stdlib (PyYAML optional). Uses OpenClaw's `models.json` for provider credentials — no API keys in this repo."
+  },
+  {
+    "id": "thunderstorm-stub-server",
+    "name": "thunderstorm-stub-server",
+    "description": "Minimal open-source THOR Thunderstorm-compatible test server for collectors and API clients.",
+    "tags": [
+      "api",
+      "client"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/thunderstorm-stub-server",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-03-07T07:46:55Z",
+    "language": "YARA",
+    "license": "GPL-3.0",
+    "about": "Minimal open-source THOR Thunderstorm-compatible HTTP server for integration-testing\n[thunderstorm-collector](https://github.com/nextron-systems/thunderstorm-collector) and\n[thunderstormAPI](https://github.com/nextron-systems/thunderstormAPI) clients.\n\n**Goal**: exercise the full client↔server HTTP contract in CI without a THOR licence.\n**Not a goal**: replicate proprietary scanning, Sigma, IOC checks, or any THOR-internal logic."
+  },
+  {
+    "id": "postfix2thunderstorm",
+    "name": "postfix2thunderstorm",
+    "description": "Postfix 2 Thor Thunderstorm",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/postfix2thunderstorm",
+    "org": "NextronSystems",
+    "stars": 3,
+    "updatedAt": "2023-11-24T11:12:38Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "The Postfix mail server is a popular and highly configurable Mail Transfer Agent (MTA) used for routing and delivering email messages within a network or across the internet. Similar to the Sendmail MTA, it can use Milter (protocol) to scan incoming emails for spam or malware. On incoming emails, compatible MTAs use the Milter protocol to communicate with an extra service, which also speaks the Milter protocol. This extra service scans the email and responds with its findings. Based on the response of the extra service the MTA can filter, discard, or quarantine the email. `postfix2thunderstorm` is a free and open-source implementation of a Milter Service which allows you to scan emails using THOR Thunderstorm. Read more about this in the following [blog post](https://www.nextron-systems.com/2023/11/14/supercharged-postfix)",
+    "screenshot": "/images/projects/postfix2thunderstorm.png"
+  },
+  {
+    "id": "nextron-labs-website",
+    "name": "nextron-labs-website",
+    "description": "The Nextron Labs Website",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/nextron-labs-website",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-11-27T12:30:44Z",
+    "language": "TypeScript",
+    "docs": "https://nextron-labs-website.vercel.app"
+  },
+  {
+    "id": "thor2timesketch",
+    "name": "thor2timesketch",
+    "description": "thor2ts – A utility to convert THOR logs to Timesketch’s required format.",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/thor2timesketch",
+    "org": "NextronSystems",
+    "stars": 3,
+    "updatedAt": "2025-06-12T08:12:18Z",
+    "language": "Python",
+    "license": "MIT",
+    "about": "This log conversion utility makes it easy to import [THOR](https://www.nextron-systems.com/thor/) logs into [Timesketch](https://timesketch.org/). Combining **THOR** findings on a shared timeline it enables cybersecurity analysts to enhance detection and analysis of malicious activity."
+  },
+  {
+    "id": "scanning-sql-databases",
+    "name": "scanning-sql-databases",
+    "description": "Guides and scripts for different uses cases regarding scanning SQL databases with THOR",
+    "tags": [
+      "documentation"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/scanning-sql-databases",
+    "org": "NextronSystems",
+    "stars": 0,
+    "updatedAt": "2025-08-26T10:10:15Z",
+    "language": "Python",
+    "about": "This repository contains different use cases of scanning SQL databases with THOR or THOR Thunderstorm.\n\nFor every use case, there is a directory with a guide and a script."
+  },
+  {
+    "id": "aurora-helpers",
+    "name": "aurora-helpers",
+    "description": "Helper scripts and configs to be used with Aurora Agent",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/aurora-helpers",
+    "org": "NextronSystems",
+    "stars": 3,
+    "updatedAt": "2025-07-01T14:34:04Z",
+    "license": "Apache-2.0",
+    "about": "Helper scripts and configs to be used with Aurora Agent"
   }
 ]

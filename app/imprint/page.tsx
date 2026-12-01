@@ -5,9 +5,9 @@ export const metadata = {
 
 export default function ImprintPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-3xl mx-auto px-6 pt-32 pb-12">
       <header className="mb-10">
-        <h1 className="text-2xl font-semibold text-[var(--color-text-primary)]">Imprint</h1>
+        <h1 className="font-serif text-5xl tracking-tight text-[var(--color-text-primary)]">Imprint</h1>
       </header>
 
       <div className="space-y-8 text-[var(--color-text-secondary)]">

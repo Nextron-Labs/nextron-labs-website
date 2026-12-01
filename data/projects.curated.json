@@ -1,0 +1,193 @@
+{
+  "$comment": "Hand-maintained curation for the projects page. data/projects.json is regenerated nightly by scripts/fetch-projects.ts; everything here is merged on top at build time (lib/projects.ts).",
+  "featured": [
+    "thor-lens",
+    "thor-ui",
+    "loki-rs",
+    "nextron-relic",
+    "yargen-go",
+    "thor-ai-benchmarks",
+    "aptsimulator"
+  ],
+  "hidden": [
+    "nextron-labs-website",
+    "thunderstorm-collector-private",
+    "thor-attck",
+    "yara-x",
+    "yaramod",
+    "binaryalert"
+  ],
+  "extraRepos": [
+    "Neo23x0/Loki-RS",
+    "Neo23x0/yarGen-Go"
+  ],
+  "manual": [
+    {
+      "id": "thor-lens",
+      "name": "THOR Lens",
+      "description": "Turns large THOR v11 audit trail logs into forensic timelines and analyst-friendly views, with a local web UI and an MCP server.",
+      "about": "THOR Lens is a CLI tool for analyzing THOR v11 Audit Trail JSONL logs. It imports large, verbose scan outputs into cases and turns them into usable forensic timelines and analyst-friendly views.\n\nCases can be explored in a local web UI or queried by LLM clients through the built-in MCP server.",
+      "tags": [
+        "thor",
+        "forensics",
+        "timeline",
+        "ai"
+      ],
+      "status": "active",
+      "language": "Go",
+      "github": "https://github.com/Nextron-Labs/thor-lens",
+      "screenshot": "/images/projects/thor-lens-front-page.png"
+    },
+    {
+      "id": "thor-ui",
+      "name": "THOR UI",
+      "description": "Desktop app that sets up, runs and watches THOR 11 forensic lab scans: live findings, progress, CPU budget and what every thread is doing.",
+      "about": "THOR UI is a desktop app for Windows, Linux and macOS that sets up, runs and watches THOR 11 scans of mounted evidence. Findings, progress, CPU and memory, and what every thread is doing all appear live in one window.\n\nSeveral scans share one CPU budget that can be changed while they run, a stuck element can be skipped without restarting the scan, and workflows (beta) take it from one image to many: find the targets, prepare each one, scan it, publish the reports and clean up.",
+      "tags": [
+        "thor",
+        "forensics",
+        "lab",
+        "desktop"
+      ],
+      "status": "development",
+      "language": "TypeScript",
+      "license": "GPL-3.0",
+      "org": "Nextron-Labs",
+      "github": "https://github.com/Nextron-Labs/thor-ui",
+      "screenshot": "/images/projects/thor-ui.png"
+    }
+  ],
+  "overrides": {
+    "loki-rs": {
+      "name": "Loki-RS",
+      "description": "High-performance, multi-threaded YARA & IOC scanner written in Rust."
+    },
+    "yargen-go": {
+      "name": "yarGen Go",
+      "description": "A YARA rule generator: builds rules from strings found in malware samples while filtering out goodware strings."
+    },
+    "sigma-rule-report": {
+      "description": "Generates reports and statistics about Sigma rule sets."
+    },
+    "thunderstorm-collector": {
+      "description": "Collector scripts and binaries that send files from endpoints to a THOR Thunderstorm service."
+    },
+    "openrelik-worker-thor-lite": {
+      "description": "OpenRelik worker that scans evidence with THOR Lite."
+    },
+    "thunderstorm-mock": {
+      "description": "Mock implementation of the THOR Thunderstorm API for testing."
+    },
+    "thunderstorm-openapi": {
+      "description": "OpenAPI specification of the THOR Thunderstorm API."
+    },
+    "management-center-playbooks": {
+      "description": "Playbooks for the Nextron Management Center, e.g. for installing and maintaining Sysmon."
+    },
+    "guides": {
+      "description": "Guides that explain how to use and integrate Nextron products."
+    },
+    "thor-microsoft-defender-guide": {
+      "description": "Integration guide for running THOR alongside Microsoft Defender for Endpoint."
+    },
+    "aurora-linux": {
+      "name": "Aurora Linux",
+      "description": "Open-source agent that matches SigmaHQ Linux rules and IOCs in real time against eBPF events, and runs auditd rules without auditd.",
+      "screenshot": "/images/projects/aurora-linux-cover.jpg"
+    },
+    "postfix2thunderstorm": {
+      "description": "Milter service for Postfix that scans incoming mail and attachments with THOR Thunderstorm."
+    },
+    "velociraptor-artifacts-thor": {
+      "name": "Velociraptor Artifacts for THOR",
+      "description": "Velociraptor artifacts that run the THOR forensic scanner on Windows, Linux and macOS endpoints."
+    },
+    "thor-skill": {
+      "name": "THOR Skills",
+      "description": "Agent skills that help AI agents build THOR command lines, triage findings and troubleshoot scans."
+    },
+    "iocs": {
+      "description": "Indicators of compromise from analyses and research by the Nextron threat research team."
+    },
+    "gimphash": {
+      "screenshot": "/images/projects/gimphash.png"
+    }
+  },
+  "categories": {
+    "Detection": [
+      "loki-rs",
+      "yargen-go",
+      "aurora-linux",
+      "iocs",
+      "sysmon-config",
+      "yaml-ioc-specification",
+      "sigma-rule-report",
+      "gimphash",
+      "thor-plugin",
+      "thor-plugin-jvm-crash-cluster"
+    ],
+    "Forensics": [
+      "thor-lens",
+      "thor-ui",
+      "thor2timesketch",
+      "thor-syntax-highlighting",
+      "evtx-baseline",
+      "jsonlog",
+      "nextron-relic"
+    ],
+    "AI": [
+      "thor-ai-benchmarks",
+      "thor-skill",
+      "neuron-loop"
+    ],
+    "Integrations": [
+      "thunderstorm-collector",
+      "postfix2thunderstorm",
+      "veeam-integration",
+      "velociraptor-artifacts-thor",
+      "cortex-analyzers",
+      "ta-aurora",
+      "openrelik-worker-thor-lite",
+      "thor-microsoft-defender-guide",
+      "asgard-playbooks",
+      "thunderstormapi",
+      "valhallaapi",
+      "thunderstorm-openapi",
+      "thunderstorm-stub-server",
+      "thunderstorm-mock",
+      "thor2wazuh",
+      "management-center-playbooks"
+    ],
+    "Simulation": [
+      "aptsimulator",
+      "ransomware-simulator",
+      "surface-watch"
+    ],
+    "Guides": [
+      "nextron-helper-scripts",
+      "scanning-containers",
+      "scanning-sql-databases",
+      "aurora-helpers",
+      "guides",
+      "thunderstorm-deployment"
+    ],
+    "Libraries": [
+      "go-elasticsearch",
+      "go-osversion",
+      "simplesyslog",
+      "go-taskscheduler",
+      "go-handle",
+      "universalpath",
+      "go-priority",
+      "go-ntlm-proxy-auth",
+      "go-evalostic",
+      "gen-grpc-go",
+      "go-misp",
+      "go-parseflags",
+      "go-ionice",
+      "go-cab",
+      "lzx",
+      "go-inject"
+    ]
+  }
+}

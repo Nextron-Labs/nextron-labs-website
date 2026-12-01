@@ -1,20 +1,15 @@
 import Image from "next/image"
 
-export function Logo() {
+export function Logo({ size = 28 }: { size?: number }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2.5">
       <div className="relative">
-        <Image
-          src="/images/nextron-logo.png"
-          alt="Nextron Labs"
-          width={26}
-          height={26}
-          className="drop-shadow-[0_0_12px_var(--color-accent-glow)]"
-        />
-        {/* Glow effect behind the logo */}
-        <div className="absolute inset-0 blur-lg bg-[var(--color-accent)] opacity-30 rounded" />
+        <div className="absolute inset-0 rounded-full bg-[var(--color-accent)] opacity-25 blur-md transition-opacity duration-500 group-hover:opacity-60" />
+        <Image src="/images/nextron-logo.png" alt="" width={size} height={size} className="relative" priority />
       </div>
-      <span className="text-lg font-semibold text-[var(--color-text-primary)] tracking-tight">Nextron Labs</span>
+      <span className="whitespace-nowrap text-[15px] font-medium tracking-tight text-[var(--color-text-primary)]">
+        Nextron <span className="font-serif text-[18px] italic text-[var(--color-accent)]">Labs</span>
+      </span>
     </div>
   )
 }

@@ -1,6 +1,5 @@
 import * as fs from 'fs/promises'
 import * as path from 'path'
-import { createWriteStream } from 'fs'
 
 interface GitHubRepo {
   id: number
@@ -15,7 +14,12 @@ interface GitHubRepo {
   default_branch: string
   language: string | null
   private: boolean
+  fork: boolean
   updated_at: string
+  pushed_at: string
+  stargazers_count: number
+  license: { spdx_id: string | null } | null
+  owner: { login: string }
 }
 
 interface Project {
@@ -28,10 +32,64 @@ interface Project {
   docs?: string
   download?: string
   screenshot?: string
+  language?: string
+  stars?: number
+  license?: string
+  org?: string
+  updatedAt?: string
+  about?: string
+}
+
+interface CuratedConfig {
+  extraRepos?: string[]
+  hidden?: string[]
+  categories?: Record<string, string[]>
 }
 
 // GitHub API token (optional, but recommended for rate limits)
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || ''
+const GITHUB_ORGS = (process.env.GITHUB_ORGS || 'NextronSystems,Nextron-Labs')
+  .split(',')
+  .map(org => org.trim())
+  .filter(Boolean)
+
+function githubHeaders(): HeadersInit {
+  const headers: HeadersInit = {
+    Accept: 'application/vnd.github.v3+json',
+    'User-Agent': 'nextron-labs-website-project-fetcher',
+    'X-GitHub-Api-Version': '2022-11-28',
+  }
+
+  if (GITHUB_TOKEN) {
+    headers['Authorization'] = `Bearer ${GITHUB_TOKEN}`
+  }
+
+  return headers
+}
+
+async function fetchWithRetry(url: string, init: RequestInit = {}, attempts = 3): Promise<Response> {
+  let lastError: unknown
+
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const response = await fetch(url, init)
+
+      if (response.status !== 403 && response.status !== 429 && response.status < 500) {
+        return response
+      }
+
+      lastError = new Error(`HTTP ${response.status} ${response.statusText}`)
+    } catch (error) {
+      lastError = error
+    }
+
+    if (attempt < attempts) {
+      await new Promise(resolve => setTimeout(resolve, attempt * 2000))
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error(String(lastError))
+}
 
 async function fetchAllRepos(org: string): Promise<GitHubRepo[]> {
   const repos: GitHubRepo[] = []
@@ -39,17 +97,10 @@ async function fetchAllRepos(org: string): Promise<GitHubRepo[]> {
   const perPage = 100
 
   while (true) {
-    const url = `https://api.github.com/orgs/${org}/repos?per_page=${perPage}&page=${page}&sort=updated&direction=desc`
-    const headers: HeadersInit = {
-      Accept: 'application/vnd.github.v3+json',
-    }
-    
-    if (GITHUB_TOKEN) {
-      headers['Authorization'] = `token ${GITHUB_TOKEN}`
-    }
+    const url = `https://api.github.com/orgs/${org}/repos?type=public&per_page=${perPage}&page=${page}&sort=updated&direction=desc`
 
     console.log(`Fetching page ${page}...`)
-    const response = await fetch(url, { headers })
+    const response = await fetchWithRetry(url, { headers: githubHeaders() })
     
     if (!response.ok) {
       if (response.status === 404) {
@@ -89,15 +140,7 @@ async function fetchREADME(repo: GitHubRepo): Promise<string | null> {
 
   for (const url of readmeUrls) {
     try {
-      const headers: HeadersInit = {
-        Accept: 'application/vnd.github.v3+json',
-      }
-      
-      if (GITHUB_TOKEN) {
-        headers['Authorization'] = `token ${GITHUB_TOKEN}`
-      }
-
-      const response = await fetch(url, { headers })
+      const response = await fetchWithRetry(url, { headers: githubHeaders() })
       
       if (response.ok) {
         if (url.includes('/readme')) {
@@ -238,7 +281,10 @@ async function downloadImage(imageUrl: string, savePath: string, repo: GitHubRep
     // }
 
     console.log(`  Downloading from: ${finalUrl}`)
-    const response = await fetch(finalUrl)
+    const imageRequest = finalUrl.includes('github.com') || finalUrl.includes('githubusercontent.com')
+      ? { headers: githubHeaders() }
+      : {}
+    const response = await fetchWithRetry(finalUrl, imageRequest)
     if (!response.ok) {
       console.log(`  Failed to fetch: ${response.status} ${response.statusText}`)
       return false
@@ -257,6 +303,110 @@ async function downloadImage(imageUrl: string, savePath: string, repo: GitHubRep
     console.error(`  Failed to download image ${imageUrl}: ${error}`)
     return false
   }
+}
+
+/**
+ * Extract a short, safe "about" excerpt from a README: the intro paragraphs
+ * up to the next major section. Images, badges and raw HTML are removed and
+ * relative links are rewritten to absolute GitHub URLs.
+ */
+function extractAbout(readme: string, repo: GitHubRepo): string | undefined {
+  const blobBase = `https://github.com/${repo.full_name}/blob/${repo.default_branch}/`
+
+  let text = readme
+    .replace(/\r\n/g, '\n')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, '') // linked images / badges
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+    .replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, '') // reference link definitions
+    .replace(/<\/?[a-zA-Z][^>]*>/g, '') // raw HTML tags
+
+  // Tokenise into blocks, keeping fenced code blocks intact
+  const lines = text.split('\n')
+  const blocks: string[] = []
+  let current: string[] = []
+  let inFence = false
+  const flush = () => {
+    const block = current.join('\n').trim()
+    if (block) blocks.push(block)
+    current = []
+  }
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      if (!inFence) flush()
+      current.push(line)
+      inFence = !inFence
+      if (!inFence) flush()
+      continue
+    }
+    if (inFence) {
+      current.push(line)
+      continue
+    }
+    if (/^#{1,6}\s/.test(line)) {
+      flush()
+      blocks.push(line.trim())
+      continue
+    }
+    if (line.trim() === '') {
+      flush()
+      continue
+    }
+    current.push(line)
+  }
+  flush()
+
+  const out: string[] = []
+  let length = 0
+  let paragraphs = 0
+  for (const block of blocks) {
+    const heading = block.match(/^(#{1,6})\s+(.*)$/)
+    if (heading) {
+      const level = heading[1].length
+      const title = heading[2].toLowerCase()
+      if (paragraphs === 0) continue // skip title and headings before the intro
+      if (level <= 2) break
+      if (/content|badge|install|build|usage|license/.test(title)) break
+      out.push(`**${heading[2].replace(/[*_`]/g, '')}**`)
+      continue
+    }
+    if (block.startsWith('|')) break // tables
+    if (/^[-=_*\s]+$/.test(block)) continue // horizontal rules
+    const plain = block.replace(/[\s|>*_`#-]/g, '')
+    if (plain.length < 3) continue
+    out.push(block)
+    paragraphs++
+    length += block.length
+    if (length > 1400 || out.length >= 6) break
+  }
+
+  let about = out.join('\n\n').trim()
+  if (!about || about.length < 40) return undefined
+
+  // Rewrite relative links to absolute GitHub URLs
+  about = about.replace(/\]\((?!https?:|mailto:|#)([^)]+)\)/g, (_m, link: string) => {
+    return `](${blobBase}${link.replace(/^\.?\//, '')})`
+  })
+
+  return about
+}
+
+async function loadCuratedConfig(): Promise<CuratedConfig> {
+  const curatedPath = path.join(process.cwd(), 'data', 'projects.curated.json')
+  try {
+    return JSON.parse(await fs.readFile(curatedPath, 'utf-8')) as CuratedConfig
+  } catch {
+    return {}
+  }
+}
+
+async function fetchRepo(fullName: string): Promise<GitHubRepo | null> {
+  const response = await fetchWithRetry(`https://api.github.com/repos/${fullName}`, { headers: githubHeaders() })
+  if (!response.ok) {
+    console.warn(`Could not fetch extra repo ${fullName}: ${response.status}`)
+    return null
+  }
+  return (await response.json()) as GitHubRepo
 }
 
 function generateProjectId(name: string): string {
@@ -335,25 +485,49 @@ async function processRepos(): Promise<void> {
     const blacklistContent = await fs.readFile(blacklistPath, 'utf-8')
     const rawBlacklist = JSON.parse(blacklistContent)
     // Normalize to lowercase for case-insensitive comparison
-    blacklist = rawBlacklist.map((name: string) => name.toLowerCase())
+    blacklist = rawBlacklist.map((name: string) => generateProjectId(name))
     console.log(`Loaded blacklist with ${blacklist.length} repos`)
   } catch (error) {
     console.warn(`Warning: Could not load blacklist from ${blacklistPath}: ${error}`)
   }
 
-  console.log('Fetching repositories from NextronSystems...')
-  const repos = await fetchAllRepos('NextronSystems')
-  console.log(`Found ${repos.length} repositories`)
+  const reposByFullName = new Map<string, GitHubRepo>()
+
+  for (const org of GITHUB_ORGS) {
+    console.log(`Fetching repositories from ${org}...`)
+    const orgRepos = await fetchAllRepos(org)
+    console.log(`Found ${orgRepos.length} repositories in ${org}`)
+
+    for (const repo of orgRepos) {
+      reposByFullName.set(repo.full_name.toLowerCase(), repo)
+    }
+  }
+
+  const curated = await loadCuratedConfig()
+  for (const fullName of curated.extraRepos ?? []) {
+    if (reposByFullName.has(fullName.toLowerCase())) continue
+    console.log(`Fetching extra repository ${fullName}...`)
+    const repo = await fetchRepo(fullName)
+    if (repo) reposByFullName.set(repo.full_name.toLowerCase(), repo)
+  }
+
+  const repos = Array.from(reposByFullName.values())
+  console.log(`Found ${repos.length} unique repositories`)
 
   // Filter out private repos and blacklisted repos
   const filteredRepos = repos.filter(repo => {
     // Skip private repos
     if (repo.private) {
-      console.log(`Skipping private repo: ${repo.name}`)
+      console.log('Skipping private repo returned by GitHub API')
+      return false
+    }
+    // Skip forks of third-party projects
+    if (repo.fork) {
+      console.log(`Skipping fork: ${repo.name}`)
       return false
     }
     // Skip blacklisted repos
-    if (blacklist.includes(repo.name.toLowerCase())) {
+    if (blacklist.includes(generateProjectId(repo.name))) {
       console.log(`Skipping blacklisted repo: ${repo.name}`)
       return false
     }
@@ -385,6 +559,16 @@ async function processRepos(): Promise<void> {
       tags: extractTags(repo),
       status: determineStatus(repo),
       github: repo.html_url,
+      org: repo.owner?.login,
+      stars: repo.stargazers_count,
+      updatedAt: repo.pushed_at || repo.updated_at,
+    }
+
+    if (repo.language) {
+      project.language = repo.language
+    }
+    if (repo.license?.spdx_id && repo.license.spdx_id !== 'NOASSERTION') {
+      project.license = repo.license.spdx_id
     }
 
     // Add homepage as docs if it exists
@@ -396,6 +580,11 @@ async function processRepos(): Promise<void> {
     try {
       const readme = await fetchREADME(repo)
       if (readme) {
+        const about = extractAbout(readme, repo)
+        if (about) {
+          project.about = about
+        }
+
         const imageUrl = extractFirstImage(readme, repo)
         
         if (imageUrl) {
@@ -466,7 +655,21 @@ async function processRepos(): Promise<void> {
               console.log(`  Downloaded image to: ${imagePath}`)
             }
           } else {
-            console.log(`  Failed to download image`)
+            // Keep a previously downloaded image if the download failed this time
+            for (const fallbackExt of ['.png', '.jpg', '.svg', '.gif', '.webp']) {
+              const fallback = path.join(imagesDir, `${projectId}${fallbackExt}`)
+              try {
+                await fs.access(fallback)
+                project.screenshot = `/images/projects/${projectId}${fallbackExt}`
+                console.log(`  Failed to download image, keeping existing ${project.screenshot}`)
+                break
+              } catch {
+                // try next extension
+              }
+            }
+            if (!project.screenshot) {
+              console.log(`  Failed to download image`)
+            }
           }
         } else {
           console.log(`  No image found in README`)
@@ -492,7 +695,24 @@ async function processRepos(): Promise<void> {
   
   console.log(`\n✅ Generated ${projects.length} projects in ${projectsPath}`)
   console.log(`✅ Downloaded images to ${imagesDir}`)
+
+  // New repositories get a guessed category on the site until they are listed in the curation file.
+  const categorised = new Set(Object.values(curated.categories ?? {}).flat().map(generateProjectId))
+  const hidden = new Set((curated.hidden ?? []).map(generateProjectId))
+  const missing = projects.filter(p => !categorised.has(p.id) && !hidden.has(p.id)).map(p => p.id)
+  if (missing.length > 0) {
+    console.log(`\n⚠️  Not categorised in data/projects.curated.json (category is guessed): ${missing.join(', ')}`)
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      await fs.appendFile(
+        process.env.GITHUB_STEP_SUMMARY,
+        `### Uncategorised projects\n\nAdd these to \`categories\` in \`data/projects.curated.json\`:\n\n${missing.map(id => `- \`${id}\``).join('\n')}\n`,
+      )
+    }
+  }
 }
 
 // Run the script
-processRepos().catch(console.error)
+processRepos().catch(error => {
+  console.error(error)
+  process.exit(1)
+})

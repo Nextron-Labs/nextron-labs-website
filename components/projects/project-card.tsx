@@ -1,103 +1,124 @@
-import { Github, Download, FileText } from "lucide-react"
-import Image from "next/image"
+"use client"
 
-export interface Project {
-  id: string
-  name: string
-  description: string
-  tags: string[]
-  status: "active" | "maintenance" | "development" | "archived"
-  github?: string
-  docs?: string
-  download?: string
-  screenshot?: string // Added optional screenshot field
-}
+import Link from "next/link"
+import { ArrowUpRight, Github, Star } from "lucide-react"
+import type { ProjectView } from "@/lib/projects"
+import { formatMonth, formatStars, languageColor } from "@/lib/format"
+import { Spotlight } from "@/components/fx/spotlight"
+import { ProjectMedia } from "./project-media"
 
 interface ProjectCardProps {
-  project: Project
+  project: ProjectView
+  variant?: "default" | "hero"
+  priority?: boolean
 }
 
-const statusColors = {
-  active: "bg-[var(--color-accent)]/20 text-[var(--color-accent)]",
-  maintenance: "bg-amber-500/20 text-amber-400",
-  development: "bg-blue-500/20 text-blue-400",
-  archived: "bg-[var(--color-text-muted)]/20 text-[var(--color-text-muted)]",
-}
-
-export function ProjectCard({ project }: ProjectCardProps) {
+function Meta({ project }: { project: ProjectView }) {
+  const updated = formatMonth(project.updatedAt)
   return (
-    <article className="group bg-[var(--color-panel)] border border-[var(--color-border)] rounded overflow-hidden hover:border-[var(--color-accent)]/50 hover:shadow-[0_0_24px_var(--color-accent-glow)] transition-all duration-300">
-      {project.screenshot && (
-        <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--color-border)]">
-          <Image
-            src={project.screenshot || "/placeholder.svg"}
-            alt={`${project.name} screenshot`}
-            fill
-            className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+    <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--color-text-muted)]">
+      {project.language && (
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ background: languageColor(project.language), boxShadow: `0 0 8px ${languageColor(project.language)}` }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-panel)] to-transparent opacity-40" />
-        </div>
+          {project.language}
+        </span>
       )}
+      {updated && <span>{updated}</span>}
+    </div>
+  )
+}
 
-      <div className="p-5 space-y-3">
-        {/* Header */}
+function Badges({ project }: { project: ProjectView }) {
+  const stars = formatStars(project.stars)
+  return (
+    <div className="pointer-events-none absolute inset-x-3 top-3 z-[2] flex items-start justify-between gap-2">
+      <span className="rounded-full border border-white/10 bg-black/45 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-text-primary)] backdrop-blur-md">
+        {project.category}
+      </span>
+      {stars && project.stars! > 0 && (
+        <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/45 px-2.5 py-1 font-mono text-[11px] text-[var(--color-text-primary)] backdrop-blur-md">
+          <Star className="h-3 w-3 fill-[var(--color-accent)] text-[var(--color-accent)]" />
+          {stars}
+        </span>
+      )}
+    </div>
+  )
+}
+
+function GithubButton({ project }: { project: ProjectView }) {
+  if (!project.github) return null
+  return (
+    <a
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${project.name} on GitHub`}
+      className="relative z-[4] flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] transition-all duration-300 hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+    >
+      <Github className="h-3.5 w-3.5" />
+    </a>
+  )
+}
+
+export function ProjectCard({ project, variant = "default", priority = false }: ProjectCardProps) {
+  if (variant === "hero") {
+    return (
+      <Spotlight className="group h-full min-h-[420px] overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-panel)] transition-all duration-500 hover:border-[var(--color-border-strong)] hover:shadow-[0_30px_80px_-30px_rgba(142,232,208,0.25)]">
+        <Link href={`/projects/${project.id}`} className="absolute inset-0 z-[3]" aria-label={`Learn more about ${project.name}`} />
+        <div className="absolute inset-0">
+          <ProjectMedia project={project} sizes="(min-width: 1024px) 66vw, 100vw" priority={priority} />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050909] from-20% via-[#050909]/85 via-50% to-[#050909]/10" />
+        </div>
+        <Badges project={project} />
+        <div className="relative z-[2] flex h-full flex-col justify-end gap-4 p-6 sm:p-8">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-accent)]">
+            Featured
+          </span>
+          <h3 className="font-serif text-4xl leading-none tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
+            {project.name}
+          </h3>
+          <p className="max-w-xl text-[15px] leading-relaxed text-[var(--color-text-secondary)]">{project.description}</p>
+          <div className="flex items-center justify-between gap-4 pt-2">
+            <Meta project={project} />
+            <div className="flex items-center gap-2">
+              <GithubButton project={project} />
+              <span className="flex h-8 items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3.5 text-xs font-medium text-[#04110d] transition-transform duration-300 group-hover:translate-x-0.5">
+                Details
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </Spotlight>
+    )
+  }
+
+  return (
+    <Spotlight className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)]/80 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--color-border-strong)] hover:shadow-[0_24px_60px_-30px_rgba(142,232,208,0.3)]">
+      <Link href={`/projects/${project.id}`} className="absolute inset-0 z-[3]" aria-label={`Learn more about ${project.name}`} />
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-[var(--color-border)]">
+        <ProjectMedia project={project} priority={priority} />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-panel)]/70 via-transparent to-transparent" />
+        <Badges project={project} />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-[var(--color-text-primary)] font-medium">{project.name}</h3>
-          <span className={`text-xs px-2 py-0.5 rounded ${statusColors[project.status]}`}>{project.status}</span>
+          <h3 className="text-[17px] font-medium tracking-tight text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-accent)]">
+            {project.name}
+          </h3>
+          <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]" />
         </div>
-
-        {/* Description */}
-        <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">{project.description}</p>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs px-2 py-0.5 bg-[var(--color-background-light)] text-[var(--color-text-muted)] rounded"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Links */}
-        <div className="flex items-center gap-4 pt-2">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors"
-            >
-              <Github className="w-3.5 h-3.5" />
-              GitHub
-            </a>
-          )}
-          {project.docs && (
-            <a
-              href={project.docs}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Docs
-            </a>
-          )}
-          {project.download && (
-            <a
-              href={project.download}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Download
-            </a>
-          )}
+        <p className="line-clamp-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+          {project.description || "Open-source project from the Nextron Research team."}
+        </p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+          <Meta project={project} />
+          <GithubButton project={project} />
         </div>
       </div>
-    </article>
+    </Spotlight>
   )
 }
