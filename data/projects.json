@@ -1,5 +1,20 @@
 [
   {
+    "id": "nextron-labs-github-io",
+    "name": "nextron-labs.github.io",
+    "description": "The Nextron Labs Website",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/nextron-labs.github.io",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-12-02T15:00:23Z",
+    "language": "TypeScript",
+    "docs": "https://nextron-labs.github.io/"
+  },
+  {
     "id": "aptsimulator",
     "name": "APTSimulator",
     "description": "A toolset to make a system look as if it was the victim of an APT attack",
@@ -9,13 +24,34 @@
     "status": "active",
     "github": "https://github.com/Nextron-Labs/APTSimulator",
     "org": "Nextron-Labs",
-    "stars": 2795,
+    "stars": 2797,
     "updatedAt": "2025-09-23T10:20:43Z",
     "language": "Batchfile",
     "license": "MIT",
     "docs": "https://www.nextron-systems.com",
     "about": "Important: Don't just ZIP download or clone the repo if you don't plan to develop some test. Use the package in the [release](https://github.com/Neo23x0/APTSimulator/releases) which contains a packaged version with encrypted archives that don't contain cleartext samples and tools.\n\nAPT Simulator is a Windows Batch script that uses a set of tools and output files to make a system look as if it was compromised. In contrast to other adversary simulation tools, APT Simulator is designed to make the application as simple as possible. You don't need to run a web server, database or any agents on set of virtual machines. Just download the prepared archive, extract and run the contained Batch file as Administrator. Running APT Simulator takes less than a minute of your time.",
     "screenshot": "/images/projects/aptsimulator.png"
+  },
+  {
+    "id": "loki-rs",
+    "name": "Loki-RS",
+    "description": "🐍 High-performance, multi-threaded YARA & IOC scanner",
+    "tags": [
+      "dfir",
+      "incident-response",
+      "iocs",
+      "scanner",
+      "yara"
+    ],
+    "status": "active",
+    "github": "https://github.com/Neo23x0/Loki-RS",
+    "org": "Neo23x0",
+    "stars": 377,
+    "updatedAt": "2026-09-27T08:35:41Z",
+    "language": "Rust",
+    "license": "GPL-3.0",
+    "about": "A rewrite of [Loki](https://github.com/Neo23x0/Loki) in Rust. High-performance, multi-threaded YARA & IOC scanner in a single binary.\n\n**Status**: Beta. Works, but still under active development.",
+    "screenshot": "/images/projects/loki-rs.png"
   },
   {
     "id": "ransomware-simulator",
@@ -98,27 +134,6 @@
     "about": "In this repository you can find Velociraptor artifacts related to the THOR forensic scanner.\nRead more in this blog post: https://www.nextron-systems.com/?p=17961"
   },
   {
-    "id": "loki-rs",
-    "name": "Loki-RS",
-    "description": "🐍 High-performance, multi-threaded YARA & IOC scanner",
-    "tags": [
-      "dfir",
-      "incident-response",
-      "iocs",
-      "scanner",
-      "yara"
-    ],
-    "status": "active",
-    "github": "https://github.com/Neo23x0/Loki-RS",
-    "org": "Neo23x0",
-    "stars": 377,
-    "updatedAt": "2026-09-27T08:35:41Z",
-    "language": "Rust",
-    "license": "GPL-3.0",
-    "about": "A rewrite of [Loki](https://github.com/Neo23x0/Loki) in Rust. High-performance, multi-threaded YARA & IOC scanner in a single binary.\n\n**Status**: Beta. Works, but still under active development.",
-    "screenshot": "/images/projects/loki-rs.png"
-  },
-  {
     "id": "aurora-linux",
     "name": "aurora-linux",
     "description": "Aurora Agent for Linux",
@@ -129,10 +144,10 @@
     "github": "https://github.com/Nextron-Labs/aurora-linux",
     "org": "Nextron-Labs",
     "stars": 10,
-    "updatedAt": "2026-12-01T15:09:59Z",
+    "updatedAt": "2026-12-02T15:01:25Z",
     "language": "Go",
     "license": "GPL-3.0",
-    "about": "Real-time Sigma and IOC detection for Linux, built on eBPF.\n\nAurora Linux watches processes, files, network connections and the kernel through eBPF. It matches every event against the [SigmaHQ](https://github.com/SigmaHQ/sigma) Linux rules and IOC lists, and writes alerts as text or JSON. One binary, no kernel module, no auditd.\n\nAuthors: Florian Roth, Pierre-Henri Pezier. Sponsored by Nextron Systems.",
+    "about": "Real-time Sigma and IOC detection for Linux, built on eBPF.\n\nAurora Linux watches processes, files, network connections and the kernel through eBPF. It matches every event against the [SigmaHQ](https://github.com/SigmaHQ/sigma) Linux rules and IOC lists, and writes alerts as text or JSON. One binary, no kernel module, no auditd.",
     "screenshot": "/images/projects/aurora-linux.png"
   },
   {
@@ -170,7 +185,8 @@
     "updatedAt": "2026-09-14T13:29:35Z",
     "language": "PowerShell",
     "license": "Apache-2.0",
-    "about": "A repository hosting example goodware evtx logs containing sample software installation and basic user interaction"
+    "about": "A repository hosting example goodware evtx logs containing sample software installation and basic user interaction",
+    "screenshot": "/images/projects/evtx-baseline.png"
   },
   {
     "id": "thor-plugin-jvm-crash-cluster",
@@ -629,7 +645,8 @@
     "updatedAt": "2022-07-02T08:59:06Z",
     "language": "C",
     "license": "MIT",
-    "about": "gimphash is a proposed method to calculate an [imphash](https://www.mandiant.com/resources/tracking-malware-import-hashing) equivalent for [Go](https://go.dev/) binaries. It's name stands for **G**o-**imp**ort-**hash**.\n\nGolang binaries contain their dependencies as part of the executable. These dependencies include both standard library packages and third party dependencies and can be used, analogous to a classical imphash, to identify a Golang project.\n\nThe dependencies can be listed using the [pclntab](https://go.dev/src/debug/gosym/pclntab.go) that is part of each Golang binary (also see this [blog post](https://www.mandiant.com/resources/golang-internals-symbol-recovery) by Mandiant). The pclntab contains a number of interesting elements for reverse engineering; for the gimphash we will use the function names that are contained there."
+    "about": "gimphash is a proposed method to calculate an [imphash](https://www.mandiant.com/resources/tracking-malware-import-hashing) equivalent for [Go](https://go.dev/) binaries. It's name stands for **G**o-**imp**ort-**hash**.\n\nGolang binaries contain their dependencies as part of the executable. These dependencies include both standard library packages and third party dependencies and can be used, analogous to a classical imphash, to identify a Golang project.\n\nThe dependencies can be listed using the [pclntab](https://go.dev/src/debug/gosym/pclntab.go) that is part of each Golang binary (also see this [blog post](https://www.mandiant.com/resources/golang-internals-symbol-recovery) by Mandiant). The pclntab contains a number of interesting elements for reverse engineering; for the gimphash we will use the function names that are contained there.",
+    "screenshot": "/images/projects/gimphash.png"
   },
   {
     "id": "thunderstorm-mock",
@@ -845,21 +862,6 @@
     "license": "MIT",
     "about": "The Postfix mail server is a popular and highly configurable Mail Transfer Agent (MTA) used for routing and delivering email messages within a network or across the internet. Similar to the Sendmail MTA, it can use Milter (protocol) to scan incoming emails for spam or malware. On incoming emails, compatible MTAs use the Milter protocol to communicate with an extra service, which also speaks the Milter protocol. This extra service scans the email and responds with its findings. Based on the response of the extra service the MTA can filter, discard, or quarantine the email. `postfix2thunderstorm` is a free and open-source implementation of a Milter Service which allows you to scan emails using THOR Thunderstorm. Read more about this in the following [blog post](https://www.nextron-systems.com/2023/11/14/supercharged-postfix)",
     "screenshot": "/images/projects/postfix2thunderstorm.png"
-  },
-  {
-    "id": "nextron-labs-website",
-    "name": "nextron-labs-website",
-    "description": "The Nextron Labs Website",
-    "tags": [
-      "security"
-    ],
-    "status": "active",
-    "github": "https://github.com/Nextron-Labs/nextron-labs-website",
-    "org": "Nextron-Labs",
-    "stars": 0,
-    "updatedAt": "2026-11-27T12:30:44Z",
-    "language": "TypeScript",
-    "docs": "https://nextron-labs-website.vercel.app"
   },
   {
     "id": "thor2timesketch",
