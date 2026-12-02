@@ -1,13 +1,12 @@
 name: Deploy to GitHub Pages
 
+# Every build fetches the current project list from GitHub (scripts/fetch-projects.ts), so the nightly
+# run keeps the site up to date without committing anything back to main.
 on:
   push:
     branches: [main]
-  # The nightly project update pushes with the repository token when no PAT is configured,
-  # which does not trigger `push`; deploy after it explicitly.
-  workflow_run:
-    workflows: ["Update projects"]
-    types: [completed]
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,13 +20,10 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4 # version comes from packageManager in package.json
@@ -40,6 +36,12 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Fetch projects from GitHub
+        run: pnpm fetch-projects
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_ORGS: NextronSystems,Nextron-Labs
 
       - name: Build static site
         run: pnpm build
