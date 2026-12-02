@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       <div className="mx-auto max-w-6xl px-4 pb-12 pt-32 sm:px-6">
         <Link
           href="/projects"
-          className="rise group inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/20 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] backdrop-blur transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
+          className="rise group inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-black/40 px-3.5 py-1.5 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           All projects
@@ -170,7 +170,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           <Reveal delay={120}>
             <aside className="space-y-8 lg:sticky lg:top-28">
               {facts.length > 0 && (
-                <dl className="divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)]/60 backdrop-blur">
+                <dl className="divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)]/80">
                   {facts.map((fact) => (
                     <div key={fact.label} className="flex items-center justify-between gap-4 px-5 py-4">
                       <dt className="flex items-center gap-2.5 text-sm text-[var(--color-text-muted)]">

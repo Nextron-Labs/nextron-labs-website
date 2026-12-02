@@ -148,34 +148,16 @@
 
 /* ───────────────────────── Effects ───────────────────────── */
 
-/* Film grain overlay */
+/* Film grain overlay. Static on purpose: an animated full-screen layer above
+   everything forces the whole viewport to recomposite and made pages flicker. */
 .grain::after {
   content: "";
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 60;
   pointer-events: none;
   opacity: 0.05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1.2s steps(6) infinite;
-}
-
-/* Soft edges for the hero artwork: fade left, bottom and a little at the right */
-.hero-art-mask {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, black 38%, black 88%, transparent 100%),
-    linear-gradient(to top, transparent 0%, black 30%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, black 38%, black 88%, transparent 100%),
-    linear-gradient(to top, transparent 0%, black 30%);
-  mask-composite: intersect;
-}
-@media (max-width: 1023px) {
-  .hero-art-mask {
-    -webkit-mask-image: linear-gradient(to top, transparent 0%, black 35%);
-    mask-image: linear-gradient(to top, transparent 0%, black 35%);
-  }
 }
 
 /* Gradient text with a slow sheen */
@@ -245,21 +227,19 @@
   opacity: 1;
 }
 
-/* Scroll reveal */
+/* Scroll reveal (opacity + transform only: animating filter re-rasterises
+   whole sections and makes text flash when the layer is dropped) */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  filter: blur(6px);
   transition:
     opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--delay, 0ms);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* Intro animation for hero elements */
@@ -355,12 +335,10 @@
   from {
     opacity: 0;
     transform: translateY(28px);
-    filter: blur(10px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 @keyframes card-enter {
@@ -408,24 +386,6 @@
     background-position: -150% 0;
   }
 }
-@keyframes grain {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-3%, 2%);
-  }
-  40% {
-    transform: translate(2%, -4%);
-  }
-  60% {
-    transform: translate(-4%, -2%);
-  }
-  80% {
-    transform: translate(3%, 3%);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -440,6 +400,5 @@
   .rise {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }

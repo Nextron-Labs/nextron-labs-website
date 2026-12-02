@@ -27,7 +27,9 @@ export function Embers({ density = 70, className = "" }: { density?: number; cla
     let width = 0
     let height = 0
     let frame = 0
-    let running = true
+    let raf = 0
+    let onScreen = true
+    let pageVisible = true
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const embers: Ember[] = []
 
@@ -58,7 +60,6 @@ export function Embers({ density = 70, className = "" }: { density?: number; cla
     for (let i = 0; i < count; i++) embers.push(spawn(true))
 
     const tick = () => {
-      if (!running) return
       frame++
       ctx.clearRect(0, 0, width, height)
       ctx.globalCompositeOperation = "lighter"
@@ -82,24 +83,35 @@ export function Embers({ density = 70, className = "" }: { density?: number; cla
         ctx.arc(e.x, e.y, e.r * 6, 0, Math.PI * 2)
         ctx.fill()
       }
-      requestAnimationFrame(tick)
+      raf = requestAnimationFrame(tick)
     }
 
-    const onVisibility = () => {
-      const visible = document.visibilityState === "visible"
-      if (visible && !running) {
-        running = true
-        requestAnimationFrame(tick)
-      } else if (!visible) {
-        running = false
+    // Only animate while the canvas is on screen and the tab is visible.
+    const update = () => {
+      const shouldRun = onScreen && pageVisible
+      if (shouldRun && !raf) {
+        raf = requestAnimationFrame(tick)
+      } else if (!shouldRun && raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
       }
     }
+    const onVisibility = () => {
+      pageVisible = document.visibilityState === "visible"
+      update()
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      update()
+    })
+    observer.observe(canvas)
 
-    requestAnimationFrame(tick)
+    raf = requestAnimationFrame(tick)
     window.addEventListener("resize", resize)
     document.addEventListener("visibilitychange", onVisibility)
     return () => {
-      running = false
+      cancelAnimationFrame(raf)
+      observer.disconnect()
       window.removeEventListener("resize", resize)
       document.removeEventListener("visibilitychange", onVisibility)
       void frame

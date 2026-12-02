@@ -58,8 +58,8 @@ export default function HomePage() {
       <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
         <div className="absolute inset-0 -z-20">
           {/* Artwork sits on the right on large screens and melts into the background at its edges */}
-          <div className="hero-art-mask absolute inset-y-0 right-0 w-full lg:w-[72%]">
-            <Parallax strength={14} scroll={0.3} className="absolute -inset-[4%]">
+          <div className="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[72%]">
+            <Parallax strength={14} className="absolute -inset-[4%]">
               <div className="absolute inset-0 animate-kenburns">
                 <Image
                   src={HERO_ART}
@@ -71,6 +71,11 @@ export default function HomePage() {
                 />
               </div>
             </Parallax>
+            {/* Edge fades in the page colour; same result as a mask on this solid background, without an
+                animated layer under a mask (which flickers in Safari) */}
+            <div className="absolute inset-y-0 left-0 hidden w-[38%] bg-gradient-to-r from-[var(--color-background-deep)] to-transparent lg:block" />
+            <div className="absolute inset-y-0 right-0 hidden w-[12%] bg-gradient-to-l from-[var(--color-background-deep)] to-transparent lg:block" />
+            <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-[var(--color-background-deep)] to-transparent lg:h-[30%]" />
           </div>
           {/* Readability fades */}
           <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-background-deep)] via-[var(--color-background-deep)]/60 to-transparent lg:via-transparent lg:from-[var(--color-background-deep)]/90" />
@@ -81,7 +86,7 @@ export default function HomePage() {
 
         <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-36">
           <div className="max-w-2xl">
-            <p className="rise inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)] bg-black/30 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)] backdrop-blur-md">
+            <p className="rise inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border-strong)] bg-black/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]" />
@@ -118,7 +123,7 @@ export default function HomePage() {
                 href={GITHUB_ORGS[1].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/20 px-6 py-3.5 text-sm text-[var(--color-text-primary)] backdrop-blur transition-colors hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/45 px-6 py-3.5 text-sm text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
               >
                 GitHub
                 <ArrowUpRight className="h-4 w-4" />
@@ -239,7 +244,7 @@ export default function HomePage() {
         <div className="mx-auto mt-28 grid max-w-6xl gap-5 md:grid-cols-3">
           {PRINCIPLES.map((item, index) => (
             <Reveal key={item.title} delay={index * 120} className="h-full">
-              <Spotlight className="h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)]/60 p-7 backdrop-blur transition-colors duration-500 hover:border-[var(--color-border-strong)]">
+              <Spotlight className="h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)]/80 p-7 transition-colors duration-500 hover:border-[var(--color-border-strong)]">
                 <div className="relative z-[3] flex items-center justify-between">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
                     <item.icon className="h-5 w-5" />
@@ -372,7 +377,7 @@ export default function HomePage() {
                   href={org.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/30 px-5 py-3 font-mono text-sm text-[var(--color-text-primary)] backdrop-blur transition-all hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] hover:shadow-[0_0_30px_-5px_var(--color-accent-glow)]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-black/55 px-5 py-3 font-mono text-sm text-[var(--color-text-primary)] transition-all hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] hover:shadow-[0_0_30px_-5px_var(--color-accent-glow)]"
                 >
                   github.com/{org.name}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

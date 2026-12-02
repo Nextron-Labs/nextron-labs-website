@@ -35,11 +35,11 @@ function Badges({ project }: { project: ProjectView }) {
   const stars = formatStars(project.stars)
   return (
     <div className="pointer-events-none absolute inset-x-3 top-3 z-[2] flex items-start justify-between gap-2">
-      <span className="rounded-full border border-white/10 bg-black/45 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-text-primary)] backdrop-blur-md">
+      <span className="rounded-full border border-white/10 bg-black/65 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-text-primary)]">
         {project.category}
       </span>
       {stars && project.stars! > 0 && (
-        <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/45 px-2.5 py-1 font-mono text-[11px] text-[var(--color-text-primary)] backdrop-blur-md">
+        <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/65 px-2.5 py-1 font-mono text-[11px] text-[var(--color-text-primary)]">
           <Star className="h-3 w-3 fill-[var(--color-accent)] text-[var(--color-accent)]" />
           {stars}
         </span>
