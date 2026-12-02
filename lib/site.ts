@@ -1,3 +1,6 @@
+/** Public address of the site (GitHub Pages of the Nextron-Labs org). */
+export const SITE_URL = "https://nextron-labs.github.io"
+
 export const HERO_ART =
   "/images/hero-art.jpg"
 

@@ -25,3 +25,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# generated image variants (scripts/optimize-images.ts)
+/public/_img/
